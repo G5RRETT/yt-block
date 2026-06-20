@@ -1,0 +1,14 @@
+a[href^="/shorts"],
+a[href*="/shorts/"],
+a[href*="/shorts?"],
+a[href$="/shorts"],
+a[href*="youtube.com/shorts"],
+ytd-rich-shelf-renderer:has(a[href^="/shorts"]),
+ytd-rich-shelf-renderer:has(a[href*="/shorts/"]),
+ytd-reel-shelf-renderer,
+ytd-guide-entry-renderer:has(a[title="Shorts"]),
+ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+ytd-tab-renderer:has(a[href$="/shorts"]),
+ytm-pivot-bar-item-renderer:has(a[href*="/shorts"]) {
+  display: none !important;
+}

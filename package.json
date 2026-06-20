@@ -1,0 +1,13 @@
+{
+  "name": "@chrome-extensions/yt-block",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsx ../../scripts/build-extension.ts yt-block",
+    "deploy": "tsx ../../scripts/deploy-extension.ts yt-block",
+    "lint": "oxlint --config ../../.oxlintrc.json src",
+    "test": "vitest run ../../extensions/yt-block/src/**/*.test.ts",
+    "tsc": "tsc --project tsconfig.json --noEmit"
+  }
+}

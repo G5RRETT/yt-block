@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "YT Block",
+  "description": "Blocks YouTube Shorts routes and hides Shorts entry points.",
+  "version": "0.1.0",
+  "permissions": ["declarativeNetRequest"],
+  "host_permissions": ["*://youtube.com/*", "*://*.youtube.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["*://youtube.com/*", "*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["styles/block.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "yt_block_shorts",
+        "enabled": true,
+        "path": "rules/shorts-rules.json"
+      }
+    ]
+  }
+}
