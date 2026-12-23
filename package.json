@@ -1,13 +1,31 @@
 {
-  "name": "@chrome-extensions/yt-block",
+  "name": "yt-block",
   "version": "0.1.0",
   "private": true,
+  "description": "Chrome extension that blocks YouTube Shorts.",
   "type": "module",
   "scripts": {
-    "build": "tsx ../../scripts/build-extension.ts yt-block",
-    "deploy": "tsx ../../scripts/deploy-extension.ts yt-block",
-    "lint": "oxlint --config ../../.oxlintrc.json src",
-    "test": "vitest run ../../extensions/yt-block/src/**/*.test.ts",
-    "tsc": "tsc --project tsconfig.json --noEmit"
-  }
+    "build": "tsx scripts/build.ts",
+    "package": "tsx scripts/package.ts",
+    "clean": "rimraf dist",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "lint": "oxlint src scripts",
+    "test": "vitest run",
+    "tsc": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.scripts.json"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.43",
+    "@types/node": "^26.0.0",
+    "@types/yazl": "^3.3.1",
+    "esbuild": "^0.28.1",
+    "oxfmt": "^0.55.0",
+    "oxlint": "^1.70.0",
+    "rimraf": "^6.1.3",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9",
+    "yazl": "^3.3.1"
+  },
+  "packageManager": "pnpm@10.25.0"
 }
